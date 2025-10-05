@@ -216,6 +216,29 @@ export class GoogleCalendarSettingTab extends PluginSettingTab {
 
 
 		new Setting(containerEl)
+			.setName("Bullet line prefix")
+			.setDesc("Prefix added before each bullet in 'Insert gCal Events' (e.g., - [p])")
+			.addText(text => {
+				text.setPlaceholder("- [p]")
+					.setValue(this.plugin.settings.bulletPrefix)
+					.onChange(async value => {
+						this.plugin.settings.bulletPrefix = value;
+						await this.plugin.saveSettings();
+					});
+			});
+
+		new Setting(containerEl)
+			.setName("Include [gcal] link in bullets")
+			.setDesc("When inserting events as bullets, append the Google Calendar link")
+			.addToggle(toggle => {
+				toggle.setValue(this.plugin.settings.insertIncludeGcalLink)
+					.onChange(async (state) => {
+						this.plugin.settings.insertIncludeGcalLink = state;
+						await this.plugin.saveSettings();
+					});
+			});
+
+		new Setting(containerEl)
 			.setName("Enable @ Annotations")
 			.setDesc("Will help you to easily link events from you calendar in your notes")
 			.addToggle((toggle) => {

@@ -41,9 +41,22 @@ export class InsertEventsModal extends Modal {
         let eventStringList = "";
 
         if (printType == "bullet") {
+            const settings = GoogleCalendarPlugin.getInstance().settings;
+            const prefix = settings.bulletPrefix ?? "- [p]";
             eventList.forEach((event) => {
-                const nameString = `[${event.summary}](${event.htmlLink}&cal=${event.parent.id})`;
-                eventStringList += `\n- ${nameString}`;
+                let timeRange = "";
+                if (event.start && (event.start.dateTime)) {
+                    const startTime = window.moment(event.start.dateTime).format("HH:mm");
+                    const endTime = event.end && event.end.dateTime ? window.moment(event.end.dateTime).format("HH:mm") : "";
+                    timeRange = endTime ? `${startTime}-${endTime}` : startTime;
+                }
+
+                const timePart = timeRange ? `${timeRange} ` : "";
+                const namePart = event.summary ?? "(no title)";
+                const descPart = event.description && event.description.trim().length > 0 ? ` - ${event.description.trim()}` : "";
+                const linkPart = settings.insertIncludeGcalLink ? ` [gcal](${event.htmlLink}&cal=${event.parent.id})` : "";
+
+                eventStringList += `\n${prefix} ${timePart}${namePart}${descPart}${linkPart}`;
             });
 
             insertEventsModal.editor.replaceRange(

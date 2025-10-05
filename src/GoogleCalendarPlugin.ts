@@ -67,6 +67,8 @@ const DEFAULT_SETTINGS: GoogleCalendarPluginSettings = {
 	timelineHourFormat: 0,
 	atAnnotationEnabled: true,
 	usDateFormat: true,
+	bulletPrefix: "- [p]",
+	insertIncludeGcalLink: true,
 	viewSettings: {
 		day: {
 			type: "day",

@@ -49,6 +49,9 @@ export interface GoogleCalendarPluginSettings {
     refreshInterval: number;
     atAnnotationEnabled: boolean;
     debugMode: boolean;
+    // Insert settings
+    bulletPrefix: string;
+    insertIncludeGcalLink: boolean;
 
 	viewSettings: { [type in string]: CodeBlockOptions };
     }
